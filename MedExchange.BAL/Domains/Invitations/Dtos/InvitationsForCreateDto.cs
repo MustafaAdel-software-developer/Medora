@@ -1,0 +1,3 @@
+public record InvitationsForCreateDto : BaseDto
+{
+}

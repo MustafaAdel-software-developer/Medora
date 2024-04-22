@@ -1,0 +1,5 @@
+namespace MedExchange.BAL.Domains.EntityFavouritePractice.SieveConfigurations;
+
+public class SieveConfigurationsForEntityFavouritePractices
+{
+}

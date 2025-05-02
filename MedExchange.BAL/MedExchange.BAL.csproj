@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<DocumentationFile>W:\nWeave\Medxx\ahs-medical-exchange-services\MedExchange.BAL\bin\Debug\net6.0\MedExchange.BAL.xml</DocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Domains\Payments\**" />
+	  <EmbeddedResource Remove="Domains\Payments\**" />
+	  <None Remove="Domains\Payments\**" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="11.7.1" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.7.1" />
+    <PackageReference Include="itext7" Version="8.0.4" />
+    <PackageReference Include="itext7.bouncy-castle-adapter" Version="8.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.21" />
+    <PackageReference Include="OneOf" Version="3.0.263" />
+    <PackageReference Include="PdfSharpCore" Version="1.3.63" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="Sieve" Version="2.5.5" />
+    <PackageReference Include="Stripe.net" Version="47.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MedExchange.ADP\MedExchange.ADP.csproj" />
+    <ProjectReference Include="..\MedExchange.Common\MedExchange.Common.csproj" />
+    <ProjectReference Include="..\MedExchange.DAL\MedExchange.DAL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Domains\BankAccountInfos\Validators\" />
+    <Folder Include="Domains\ServiceLocations\Dtos\" />
+    <Folder Include="Domains\Taxonomies\Validators\" />
+  </ItemGroup>
+
+</Project>

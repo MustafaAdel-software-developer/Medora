@@ -1,4 +1,4 @@
-namespace MedExchange.PL.Middlewares
+namespace Medora.PL.Middlewares
 {
     public class CronAuthorization : Attribute, IAsyncActionFilter
     {

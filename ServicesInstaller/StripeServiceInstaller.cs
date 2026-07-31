@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Stripe;
-using MedExchange.ADP.AdapterInfrastructure;
-using MedExchange.CON.ConnectorInfrastructure;
+using Medora.ADP.AdapterInfrastructure;
+using Medora.CON.ConnectorInfrastructure;
 
-namespace MedExchange.PL.ServicesInstaller
+namespace Medora.PL.ServicesInstaller
 {
     public class StripeServiceInstaller : IServiceInstaller
     {

@@ -1,7 +1,7 @@
-using MedExchange.BAL.Domains.EntityUserPreferences.Contracts.Services;
-using MedExchange.BAL.Domains.EntityUserPreferences.Dtos;
+using Medora.BAL.Domains.EntityUserPreferences.Contracts.Services;
+using Medora.BAL.Domains.EntityUserPreferences.Dtos;
 
-namespace MedExchange.PL.Controllers
+namespace Medora.PL.Controllers
 {
     [Route("[controller]")]
     [ApiController]

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.DataProtection;
 
-namespace MedExchange.PL.Controllers
+namespace Medora.PL.Controllers
 {
     [Route("[controller]")]
     [ApiController]
@@ -24,7 +24,7 @@ namespace MedExchange.PL.Controllers
             _fileService = fileService;
             _fileDetailsUnitOfWork = fileDetailsUnitOfWork;
             _webHostEnvironment = webHostEnvironment;
-            _dataProtector = dataProtectionProvider.CreateProtector("MedExchange.BAL.IdentificationService");
+            _dataProtector = dataProtectionProvider.CreateProtector("Medora.BAL.IdentificationService");
         }
 
         /// <summary>

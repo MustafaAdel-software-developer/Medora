@@ -1,4 +1,4 @@
-namespace MedExchange.PL.Controllers
+namespace Medora.PL.Controllers
 {
     [Route("[controller]")]
     [ApiController]

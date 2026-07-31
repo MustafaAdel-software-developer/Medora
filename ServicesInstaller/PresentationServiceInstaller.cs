@@ -1,4 +1,4 @@
-namespace MedExchange.PL.ServicesInstaller
+namespace Medora.PL.ServicesInstaller
 {
     public class PresentationServiceInstaller : IServiceInstaller
     {
@@ -11,8 +11,8 @@ namespace MedExchange.PL.ServicesInstaller
                 options.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Version = "v1",
-                    Title = "MedExchange.PL",
-                    Description = "Through this API you can access MedExchange Business Requirements.",
+                    Title = "Medora.PL",
+                    Description = "Through this API you can access Medora Business Requirements.",
                     Contact = new()
                     {
                         Email = "abdel-alrahman@nweave.com",
@@ -53,9 +53,9 @@ namespace MedExchange.PL.ServicesInstaller
                 var xmlFiles = Directory.GetFiles(baseDirectory, "*.xml", SearchOption.TopDirectoryOnly);
                 var xmlCommentsFiles = xmlFiles
                     .Where(file => Path.GetFileNameWithoutExtension(file) == executingAssemblyName
-                    | Path.GetFileNameWithoutExtension(file) == "MedExchange.Common"
-                    | Path.GetFileNameWithoutExtension(file) == "MedExchange.DAL"
-                    | Path.GetFileNameWithoutExtension(file) == "MedExchange.BAL")
+                    | Path.GetFileNameWithoutExtension(file) == "Medora.Common"
+                    | Path.GetFileNameWithoutExtension(file) == "Medora.DAL"
+                    | Path.GetFileNameWithoutExtension(file) == "Medora.BAL")
                     .ToList();
                 foreach (var xmlCommentsFullPath in xmlCommentsFiles)
                     options.IncludeXmlComments(xmlCommentsFullPath);

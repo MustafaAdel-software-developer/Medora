@@ -8,7 +8,7 @@
     }
   },
   "profiles": {
-    "MedExchange": {
+    "Medora": {
       "commandName": "Project",
       "launchBrowser": true,
       "applicationUrl": "https://localhost:7295;http://localhost:5053",

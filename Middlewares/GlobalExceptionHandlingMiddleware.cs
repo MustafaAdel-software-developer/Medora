@@ -1,4 +1,4 @@
-namespace MedExchange.PL.Middlewares
+namespace Medora.PL.Middlewares
 {
     public class GlobalExceptionHandlingMiddleware
     {
@@ -34,7 +34,7 @@ namespace MedExchange.PL.Middlewares
                 var globalInfoUnitOfWork = scope.ServiceProvider.GetRequiredService<IBaseUnitOfWork<GlobalInfo>>();
                 var supportInfo = await globalInfoUnitOfWork.GetSelectedColumnsByCondition(
                     g => g.CreatedAt < DateTime.UtcNow,
-                    g => new { g.SupportEmail, MedExchangeCorporateAddress = g.MedExchangeCorporateAddress }
+                    g => new { g.SupportEmail, MedoraCorporateAddress = g.MedoraCorporateAddress }
                 );
                 var standardResponse = new Response
                 {
@@ -44,7 +44,7 @@ namespace MedExchange.PL.Middlewares
                         NotFoundException => "NotFound",
                         _ => "Error"
                     },
-                    Message = string.Format(ResponseMessages.SomethingWrongCallSupport, supportInfo.SupportEmail, supportInfo.MedExchangeCorporateAddress.ToString())
+                    Message = string.Format(ResponseMessages.SomethingWrongCallSupport, supportInfo.SupportEmail, supportInfo.MedoraCorporateAddress.ToString())
                 };
 
                 if (_configuration.GetValue<bool>("ErrorHandling:EnableErrorNotifications"))

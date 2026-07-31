@@ -1,4 +1,4 @@
-namespace MedExchange.PL.Testing
+namespace Medora.PL.Testing
 {
 
     public class QrCodeControler

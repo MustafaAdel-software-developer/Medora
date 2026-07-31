@@ -1,4 +1,4 @@
-namespace MedExchange.PL.Filters;
+namespace Medora.PL.Filters;
 public class AuthorizeAdminEntityDataAttribute : Attribute, IAsyncActionFilter
 {
     public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)

@@ -1,4 +1,4 @@
-namespace MedExchange.PL.ServicesInstaller
+namespace Medora.PL.ServicesInstaller
 {
     public class SerilogServicesInstaller : IServiceInstaller
     {

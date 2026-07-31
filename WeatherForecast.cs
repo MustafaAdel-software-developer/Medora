@@ -1,4 +1,4 @@
-namespace MedExchange
+namespace Medora
 {
     public class WeatherForecast
     {

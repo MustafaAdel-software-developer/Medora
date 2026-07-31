@@ -245,5 +245,5 @@ appsettings.Local.json
 .cursor/
 
 # Orphaned files from a prior abandoned rename attempt, not part of the solution
-MedExchange.BAL/MedxServices - Backup.BAL.csproj
-MedExchange.Common/MedxServices - Backup.Common.csproj
+Medora.BAL/MedxServices - Backup.BAL.csproj
+Medora.Common/MedxServices - Backup.Common.csproj

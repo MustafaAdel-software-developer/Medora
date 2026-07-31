@@ -1,4 +1,4 @@
-namespace MedExchange.PL.Filters;
+namespace Medora.PL.Filters;
 
 public class AuthorizeEntityDataAttribute : Attribute, IAsyncActionFilter
 {

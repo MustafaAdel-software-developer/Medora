@@ -1,7 +1,7 @@
-# MedExchange — Business, Design & Architecture Review
+# Medora — Business, Design & Architecture Review
 
 *Date: 2026-08-01*
-*Scope: Evidence-based review of the MedExchange codebase (formerly "ServiceNow"), covering product/business opportunities, frontend design, and backend/frontend architecture.*
+*Scope: Evidence-based review of the Medora codebase (formerly "ServiceNow"), covering product/business opportunities, frontend design, and backend/frontend architecture.*
 
 This document reflects what is **actually implemented in the codebase today**, verified by reading source files directly (not assumptions). File paths are relative to the repository root unless noted otherwise.
 
@@ -18,7 +18,7 @@ The platform today is a **solid, working escrow-marketplace skeleton**: a 13-sta
 
 ### 1.2 Discovery (currently commodity-grade)
 
-- Search today is state-exact-match + category + free text (`MedExchange.BAL/Domains/Services/Dtos/FiltersForReadDto.cs`) — no proximity/radius search, no ranking algorithm.
+- Search today is state-exact-match + category + free text (`Medora.BAL/Domains/Services/Dtos/FiltersForReadDto.cs`) — no proximity/radius search, no ranking algorithm.
 - Add real geo-distance search (lat/lng on `Locations`, sort by distance) — a contained, well-understood feature.
 - "Practices like this" / "frequently ordered together" recommendations based on existing `Orders` / `EntitySavedServices` data.
 
@@ -34,7 +34,7 @@ The platform today is a **solid, working escrow-marketplace skeleton**: a 13-sta
 
 ### 1.5 Communication
 
-- "Messaging" today is an order-scoped Notes feed (`MedExchange.Common/Entities/Notes.cs`) plus email/SMS pings — no threaded chat. A lightweight in-app thread per order (SignalR is already wired for live updates) would reduce phone/email back-and-forth between ordering and rendering staff.
+- "Messaging" today is an order-scoped Notes feed (`Medora.Common/Entities/Notes.cs`) plus email/SMS pings — no threaded chat. A lightweight in-app thread per order (SignalR is already wired for live updates) would reduce phone/email back-and-forth between ordering and rendering staff.
 - The in-app "bell" notification (`BellNotifications` entity) is just a per-order unread flag, not a real feed. A proper notification center (event list, mark-as-read, filters) is a natural upgrade given the infrastructure already exists.
 
 ### 1.6 Ordering model
@@ -89,7 +89,7 @@ These occasionally conflict — e.g. the landing page nav uses Tailwind's *defau
 - Internal admin pages sometimes accidentally import table primitives from the Webflow `devlink/_Builtin` folder instead of PrimeReact (e.g. `AttachServiceFiles.js`, `AddTeamMemberDialog.js`) — a copy-paste artifact, not a deliberate design choice.
 - `src/index.css` has heavy `!important` overrides fighting the PrimeReact theme, making any future PrimeReact version upgrade risky.
 - Dead dependencies in `package.json` with zero imports anywhere in the app: `reactstrap`, `@fortawesome/react-fontawesome`, `react-router-bootstrap`, `driver.js`.
-- Inconsistent product naming in the UI copy ("MedX") vs. the manifest/package name ("MedExchange").
+- Inconsistent product naming in the UI copy ("MedX") vs. the manifest/package name ("Medora").
 - Minor bugs: invalid Tailwind classes (`Xl:w-1/3`, `w-100`, `xsm:w-9/12`) that don't match any real breakpoint.
 
 ### 2.3 What's already good and worth keeping
@@ -116,7 +116,7 @@ These occasionally conflict — e.g. the landing page nav uses Tailwind's *defau
 
 **What's genuinely good:**
 
-- Clear layered structure: `MedExchange.PL` → `MedExchange.BAL` (~55 domain folders) → `MedExchange.DAL` → `MedExchange.Common`.
+- Clear layered structure: `Medora.PL` → `Medora.BAL` (~55 domain folders) → `Medora.DAL` → `Medora.Common`.
 - `OneOf<T, Response>` result types used consistently in the business layer instead of exceptions-for-control-flow.
 - Real FluentValidation domain validators (e.g. `OrdersForCreateDtoValidator`), not just generic base validation.
 - Sieve-based filtering/sorting used consistently across list endpoints.
@@ -127,11 +127,11 @@ This is not a badly organized codebase — the layering discipline is above aver
 
 **Issues that matter most, in order of real-world risk:**
 
-1. **No database transactions exist anywhere in the solution.** `OrdersService.CreateOrderAsync` alone performs 6–8 independent `SaveChangesAsync` commits (order, billable items, locations, documents, patient record, notifications) with no wrapping transaction (`MedExchange.DAL/Concretes/UnitOfWorks/BaseUnitOfWork.cs` commits on every call). If a later step fails, the order is left in a half-created, unrecoverable state. For a system moving real Stripe payments and creating financial/audit records, this is the top architectural risk — and it's a contained fix (wrap the workflow in `IDbContextTransaction`), not a rewrite.
+1. **No database transactions exist anywhere in the solution.** `OrdersService.CreateOrderAsync` alone performs 6–8 independent `SaveChangesAsync` commits (order, billable items, locations, documents, patient record, notifications) with no wrapping transaction (`Medora.DAL/Concretes/UnitOfWorks/BaseUnitOfWork.cs` commits on every call). If a later step fails, the order is left in a half-created, unrecoverable state. For a system moving real Stripe payments and creating financial/audit records, this is the top architectural risk — and it's a contained fix (wrap the workflow in `IDbContextTransaction`), not a rewrite.
 2. **`OrdersService.cs` is 3,903 lines with 49 injected dependencies**, mixing persistence, Stripe integration, email/SMS, PDF generation, and patient-record handling in a single class. This is the core business workflow of the product, and it's currently very difficult to test or modify safely in isolation.
 3. **Zero backend tests exist** — no test project in the solution at all. Combined with points 1 and 2, the riskiest code in the system (money movement, order state machine) has no safety net for future changes.
 4. Smaller but real issues:
-   - `GenericService` (in the shared `Common` layer) reaches back into the `BAL` layer via runtime reflection (`Assembly.Load("MedExchange.BAL")`) to fetch data, inverting the intended dependency direction and failing silently on error.
+   - `GenericService` (in the shared `Common` layer) reaches back into the `BAL` layer via runtime reflection (`Assembly.Load("Medora.BAL")`) to fetch data, inverting the intended dependency direction and failing silently on error.
    - The generic unit-of-work disposes a shared, request-scoped `DbContext`, which is risky when multiple unit-of-work instances are used within one request.
    - The audit-log mechanism writes a full entity snapshot row on *every* change, with no supporting indexes on the `AuditLogs` table — this will compound as data grows.
    - Missing composite indexes on `Orders` for common query patterns (e.g. `Status`, `(ServiceId, Status)`).

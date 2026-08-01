@@ -85,7 +85,7 @@ namespace Medora.ADP.Concerete.Services
                             cfg.CreateMap<Stripe.Customer, Medora.ADP.Models.OutputDtos.StripeCustomerData>();
                             cfg.CreateMap<Stripe.PaymentMethod, Medora.ADP.Models.OutputDtos.PaymentMethodData>();
                             cfg.CreateMap<Stripe.PaymentMethodCard, Medora.ADP.Models.OutputDtos.PaymentMethodCardData>();
-                            cfg.CreateMap<Stripe.Checkout.LineItem, Medora.ADP.Models.OutputDtos.LineItemData>()
+                            cfg.CreateMap<Stripe.LineItem, Medora.ADP.Models.OutputDtos.LineItemData>()
                                 .ForMember(dest => dest.PriceLineItem, opt => opt.MapFrom(src => src.Price));
                             cfg.CreateMap<Stripe.Price, Medora.ADP.Models.OutputDtos.PriceLineItemData>();
                         });

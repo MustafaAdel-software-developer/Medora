@@ -20,7 +20,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser,
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
-        object value = modelBuilder.Entity<ApplicationFee>().UseTpMappingStrategy();
         modelBuilder.Entity<ApplicationUser>().ToTable("Users", "identity");
         modelBuilder.Entity<ApplicationRole>().ToTable("Roles", "identity");
         modelBuilder.Entity<ApplicationUserRole>().ToTable("UserRoles", "identity");

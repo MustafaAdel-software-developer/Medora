@@ -1,4 +1,4 @@
-?namespace Medora.BAL.Domains.OrderResultFiles.Contracts.Services
+namespace Medora.BAL.Domains.OrderResultFiles.Contracts.Services
 {
     public interface IOrderFilesService
     {

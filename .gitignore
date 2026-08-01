@@ -247,3 +247,6 @@ appsettings.Local.json
 # Orphaned files from a prior abandoned rename attempt, not part of the solution
 Medora.BAL/MedxServices - Backup.BAL.csproj
 Medora.Common/MedxServices - Backup.Common.csproj
+
+# Internal notes/review docs, not part of the public project
+/docs
